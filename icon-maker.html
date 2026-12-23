@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<body style="font-family:sans-serif;text-align:center;padding:24px;background:#f5f5f5">
+  <h3>Smart Tutor Icons</h3>
+  <button onclick="dl(192)" style="padding:12px 16px;margin:6px;background:#b91c1c;color:#fff;border:0;border-radius:8px">Download icon-192.png</button>
+  <button onclick="dl(512)" style="padding:12px 16px;margin:6px;background:#b91c1c;color:#fff;border:0;border-radius:8px">Download icon-512.png</button>
+  <script>
+    function dl(s) {
+      const c = document.createElement('canvas');
+      c.width = c.height = s;
+      const x = c.getContext('2d');
+      x.fillStyle = '#b91c1c';
+      x.fillRect(0, 0, s, s);
+      x.fillStyle = '#ffffff';
+      x.font = 'bold ' + Math.round(s * 0.36) + 'px sans-serif';
+      x.textAlign = 'center';
+      x.textBaseline = 'middle';
+      x.fillText('ST', s / 2, s / 2);
+      const a = document.createElement('a');
+      a.download = 'icon-' + s + '.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+  </script>
+</body>
+</html>
