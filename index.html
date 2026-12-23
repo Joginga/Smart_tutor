@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-<head>
+<head><link rel="manifest" href="/Smart_tutor/manifest.webmanifest">
+<meta name="theme-color" content="#b91c1c">
+  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smart Tutor — Classroom Hub & Student Portal</title>
@@ -1208,6 +1210,13 @@
     renderTimetable();
     renderAnnouncements();
     renderQA();
-  </script>
+ <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/Smart_tutor/sw.js');
+    });
+  }
+</script>
+</script>
 </body>
 </html>
