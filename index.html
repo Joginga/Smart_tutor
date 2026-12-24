@@ -4,420 +4,655 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#b91c1c" />
-  <title>Smart Tutor | Student Study Hub</title>
-
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Load Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Configure Tailwind with Smart Tutor Crimson Palette -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            crimson: {
-              50: '#fef2f2',
-              100: '#fee2e2',
-              200: '#fecaca',
-              300: '#fca5a5',
-              400: '#f87171',
-              500: '#ef4444',
-              600: '#dc2626',
-              700: '#b91c1c',
-              800: '#991b1b',
-              900: '#7f1d1d',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <title>Smart Tutor</title>
   <style>
-    /* Smooth tab panel fade-in animation */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    :root {
+      --red: #b91c1c;
+      --red-dark: #991b1b;
+      --red-soft: #fef2f2;
+      --border: #fecaca;
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --ok-bg: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --ok-text: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+      --bad-text: #991b1b;
     }
-    .tab-panel {
-      animation: fadeIn 0.22s ease-out;
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
     }
-    /* Custom scrollbar hide for mobile filter chips */
-    .no-scrollbar::-webkit-scrollbar {
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--red);
+      color: #fff;
+      padding: 0.9rem 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--red);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+
+    .brand p {
+      margin: 0.15rem 0 0;
+      font-size: 0.78rem;
+      color: #fee2e2;
+    }
+
+    .top-nav {
       display: none;
+      gap: 0.4rem;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .nav-btn {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      color: #fff;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: #fff;
+      color: var(--red);
+      border-color: #fff;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 1.2rem auto;
+      padding: 0 1rem;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card.soft {
+      background: var(--red-soft);
+      border-color: var(--border);
+    }
+
+    .progress-wrap {
+      margin-bottom: 1rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #fee2e2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+      transition: width 0.25s ease;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--red);
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .assignment-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .assignment-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--red);
+      cursor: pointer;
+    }
+
+    .assignment-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .assignment-title.done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+    }
+
+    .pill {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .pill.high {
+      background: #fee2e2;
+      color: var(--red-dark);
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: var(--text);
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      margin-top: 0.55rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-option.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .quiz-option.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--red-dark); }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--red);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    input[type="number"] {
+      margin-top: 0.35rem;
+      padding: 0.65rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    .output {
+      margin-top: 0.9rem;
+      white-space: pre-line;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: #fff;
+      border-top: 1px solid #e5e7eb;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 0.35rem 0.25rem;
+    }
+
+    .bottom-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.45rem 0.2rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bottom-btn.active {
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    @media (min-width: 720px) {
+      .top-nav { display: flex; }
+      .bottom-nav { display: none; }
+      body { padding-bottom: 2rem; }
     }
   </style>
 </head>
-<body class="bg-white text-gray-900 font-sans antialiased min-h-screen flex flex-col pb-20 md:pb-8">
-
-  <!-- Sticky Crimson Header -->
-  <header class="sticky top-0 z-30 bg-crimson-700 text-white shadow-md">
-    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <!-- Inline SVG Logo Mark -->
-        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-          </svg>
-        </div>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">ST</div>
         <div>
-          <h1 class="text-lg font-extrabold tracking-tight leading-tight">Smart Tutor</h1>
-          <p class="text-xs text-crimson-100 font-medium">Student Study Hub</p>
+          <h1>Smart Tutor</h1>
+          <p>Study Hub &amp; Math Tools</p>
         </div>
       </div>
-
-      <!-- Progress Pill in Header -->
-      <div id="headerProgress" class="text-xs font-semibold bg-white/15 px-3 py-1.5 rounded-full">
-        0/4 Done
-      </div>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-tab="assignments" type="button">Assignments</button>
+        <button class="nav-btn" data-tab="notices" type="button">Notices</button>
+        <button class="nav-btn" data-tab="quizzes" type="button">Quizzes</button>
+        <button class="nav-btn" data-tab="solver" type="button">Solver</button>
+      </nav>
     </div>
-
-    <!-- Desktop Top Tab Navigation -->
-    <nav class="hidden md:block bg-crimson-800/40 border-t border-white/10" aria-label="Main navigation">
-      <div class="max-w-4xl mx-auto px-4 flex gap-2">
-        <button data-tab="assignments" class="nav-btn-desktop px-4 py-2.5 text-sm font-semibold border-b-2 border-white text-white transition-colors">
-          Assignments
-        </button>
-        <button data-tab="notices" class="nav-btn-desktop px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-crimson-100 hover:text-white transition-colors">
-          Notices
-        </button>
-        <button data-tab="quizzes" class="nav-btn-desktop px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-crimson-100 hover:text-white transition-colors">
-          Quizzes
-        </button>
-        <button data-tab="solver" class="nav-btn-desktop px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-crimson-100 hover:text-white transition-colors">
-          Quadratic Solver
-        </button>
-      </div>
-    </nav>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-5">
+  <main>
+    <section id="assignments" class="section active">
+      <div class="card soft progress-wrap">
+        <div class="progress-meta">
+          <span>Completion Progress</span>
+          <span id="progressText">0 / 4 completed</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
 
-    <!-- ==================== 1. ASSIGNMENTS SECTION ==================== -->
-    <section id="tab-assignments" class="tab-panel" aria-labelledby="assignments-heading">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+      <div id="subjectChips" class="chips"></div>
+      <div id="assignmentsList"></div>
+    </section>
+
+    <section id="notices" class="section">
+      <div id="noticesList"></div>
+    </section>
+
+    <section id="quizzes" class="section">
+      <div class="card soft" style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem;">
         <div>
-          <h2 id="assignments-heading" class="text-xl font-bold text-gray-900">Assignments</h2>
-          <p class="text-sm text-gray-600">Track your upcoming coursework and mark tasks complete.</p>
+          <strong>Quick Practice Quiz</strong>
+          <div id="quizScore" style="font-size:0.9rem; color:var(--muted); margin-top:0.2rem;">Score: 0 / 3</div>
         </div>
-        <!-- Completion Counter Card -->
-        <div class="bg-crimson-50 border border-crimson-200 rounded-xl px-4 py-2 flex items-center gap-3 self-start sm:self-auto">
-          <div class="w-24 h-2 bg-crimson-100 rounded-full overflow-hidden">
-            <div id="progressBar" class="h-full bg-crimson-700 rounded-full transition-all duration-300" style="width: 0%;"></div>
-          </div>
-          <span id="progressText" class="text-xs font-bold text-crimson-800 whitespace-nowrap">0 of 4 completed</span>
-        </div>
+        <button id="resetQuizBtn" class="btn-secondary" type="button">Restart Quiz</button>
       </div>
-
-      <!-- Subject Filter Chips -->
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-4" role="tablist" aria-label="Filter assignments by subject">
-        <button data-filter="All" class="filter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-crimson-700 text-white shadow-sm shrink-0 transition-colors">All</button>
-        <button data-filter="Biology" class="filter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-crimson-50 text-crimson-800 border border-crimson-200 hover:bg-crimson-100 shrink-0 transition-colors">Biology</button>
-        <button data-filter="Agriculture" class="filter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-crimson-50 text-crimson-800 border border-crimson-200 hover:bg-crimson-100 shrink-0 transition-colors">Agriculture</button>
-        <button data-filter="Chemistry" class="filter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-crimson-50 text-crimson-800 border border-crimson-200 hover:bg-crimson-100 shrink-0 transition-colors">Chemistry</button>
-        <button data-filter="Physics" class="filter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-crimson-50 text-crimson-800 border border-crimson-200 hover:bg-crimson-100 shrink-0 transition-colors">Physics</button>
-      </div>
-
-      <!-- Assignments List Container -->
-      <div id="assignmentsList" class="grid gap-3 sm:grid-cols-2"></div>
+      <div id="quizList"></div>
     </section>
 
-    <!-- ==================== 2. NOTICES SECTION ==================== -->
-    <section id="tab-notices" class="tab-panel hidden" aria-labelledby="notices-heading">
-      <div class="mb-4">
-        <h2 id="notices-heading" class="text-xl font-bold text-gray-900">Notices &amp; Study Tips</h2>
-        <p class="text-sm text-gray-600">Latest school updates, exam alerts, and revision advice.</p>
-      </div>
+    <section id="solver" class="section">
+      <div class="card">
+        <h2 style="margin:0 0 0.35rem; font-size:1.1rem;">Quadratic Equation Solver</h2>
+        <p style="margin:0 0 0.85rem; color:var(--muted); font-size:0.92rem;">
+          Solve equations in the form <strong>ax² + bx + c = 0</strong>.
+        </p>
 
-      <!-- Notices List Container -->
-      <div id="noticesList" class="grid gap-3 sm:grid-cols-2"></div>
-    </section>
-
-    <!-- ==================== 3. QUIZZES SECTION ==================== -->
-    <section id="tab-quizzes" class="tab-panel hidden" aria-labelledby="quizzes-heading">
-      <div class="flex items-center justify-between gap-3 mb-4">
-        <div>
-          <h2 id="quizzes-heading" class="text-xl font-bold text-gray-900">Practice Quiz</h2>
-          <p class="text-sm text-gray-600">Biology &amp; Agriculture quick check with instant feedback.</p>
-        </div>
-        <div id="quizScoreBadge" class="bg-crimson-50 border border-crimson-200 text-crimson-800 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">
-          Score: 0 / 4
-        </div>
-      </div>
-
-      <!-- Quiz Card -->
-      <div id="quizContainer" class="bg-crimson-50 border border-crimson-200 rounded-2xl p-5 shadow-sm">
-        <!-- Populated dynamically by JavaScript -->
-      </div>
-    </section>
-
-    <!-- ==================== 4. QUADRATIC SOLVER SECTION ==================== -->
-    <section id="tab-solver" class="tab-panel hidden" aria-labelledby="solver-heading">
-      <div class="mb-4">
-        <h2 id="solver-heading" class="text-xl font-bold text-gray-900">Quadratic Equation Solver</h2>
-        <p class="text-sm text-gray-600">Solve equations in the form <strong class="text-gray-900">ax² + bx + c = 0</strong> with full steps.</p>
-      </div>
-
-      <div class="bg-crimson-50 border border-crimson-200 rounded-2xl p-5 shadow-sm">
-        <!-- Coefficient Inputs -->
-        <div class="grid grid-cols-3 gap-3 mb-4">
-          <div>
-            <label for="coefA" class="block text-sm font-bold text-gray-800 mb-1">a</label>
-            <input id="coefA" type="number" step="any" value="1"
-              class="w-full px-3 py-2.5 text-base font-medium bg-white border border-crimson-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-crimson-700 focus:border-crimson-700" />
-          </div>
-          <div>
-            <label for="coefB" class="block text-sm font-bold text-gray-800 mb-1">b</label>
-            <input id="coefB" type="number" step="any" value="-5"
-              class="w-full px-3 py-2.5 text-base font-medium bg-white border border-crimson-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-crimson-700 focus:border-crimson-700" />
-          </div>
-          <div>
-            <label for="coefC" class="block text-sm font-bold text-gray-800 mb-1">c</label>
-            <input id="coefC" type="number" step="any" value="6"
-              class="w-full px-3 py-2.5 text-base font-medium bg-white border border-crimson-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-crimson-700 focus:border-crimson-700" />
-          </div>
+        <div class="chips" style="margin-bottom:0.85rem;">
+          <button class="chip preset-btn" data-a="1" data-b="-5" data-c="6" type="button">Two Real Roots</button>
+          <button class="chip preset-btn" data-a="1" data-b="-4" data-c="4" type="button">Repeated Root</button>
+          <button class="chip preset-btn" data-a="1" data-b="2" data-c="5" type="button">Complex Roots</button>
         </div>
 
-        <!-- Preset Example Buttons -->
-        <div class="flex flex-wrap items-center gap-2 mb-4">
-          <span class="text-xs font-semibold text-gray-600">Try example:</span>
-          <button type="button" data-a="1" data-b="-5" data-c="6" class="preset-btn text-xs font-medium bg-white border border-crimson-200 text-crimson-800 px-2.5 py-1 rounded-lg hover:bg-crimson-100 transition-colors">
-            Two real roots
-          </button>
-          <button type="button" data-a="1" data-b="-4" data-c="4" class="preset-btn text-xs font-medium bg-white border border-crimson-200 text-crimson-800 px-2.5 py-1 rounded-lg hover:bg-crimson-100 transition-colors">
-            One repeated root
-          </button>
-          <button type="button" data-a="1" data-b="2" data-c="5" class="preset-btn text-xs font-medium bg-white border border-crimson-200 text-crimson-800 px-2.5 py-1 rounded-lg hover:bg-crimson-100 transition-colors">
-            Complex roots
-          </button>
+        <div class="grid-3">
+          <label>a <input id="qA" type="number" step="any" value="1" /></label>
+          <label>b <input id="qB" type="number" step="any" value="-5" /></label>
+          <label>c <input id="qC" type="number" step="any" value="6" /></label>
         </div>
 
-        <!-- Solve Button -->
-        <button id="solveBtn" type="button"
-          class="w-full py-3 bg-crimson-700 hover:bg-crimson-800 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-sm transition-all">
+        <button id="solveBtn" class="btn-primary" style="width:100%; margin-top:0.95rem;" type="button">
           Solve Equation
         </button>
 
-        <!-- Error Message Box (hidden by default) -->
-        <div id="solverError" class="hidden mt-4 p-3.5 bg-red-100 border border-red-300 text-red-900 rounded-xl text-sm font-medium" role="alert"></div>
-
-        <!-- Solver Result Output -->
-        <div id="solverOutput" class="mt-4 bg-white border border-crimson-200 rounded-xl p-4 space-y-3">
-          <!-- Populated dynamically by JavaScript -->
+        <div id="solverOutput" class="card soft output">
+          Enter values for a, b, and c, then tap Solve Equation.
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Mobile Bottom Tab Navigation Bar -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-crimson-200 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]" aria-label="Mobile navigation">
-    <div class="grid grid-cols-4">
-      <button data-tab="assignments" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 px-1 text-crimson-700 transition-colors">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-        </svg>
-        <span class="text-[11px] font-semibold">Tasks</span>
-      </button>
-
-      <button data-tab="notices" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 px-1 text-gray-500 transition-colors">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-        </svg>
-        <span class="text-[11px] font-semibold">Notices</span>
-      </button>
-
-      <button data-tab="quizzes" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 px-1 text-gray-500 transition-colors">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <span class="text-[11px] font-semibold">Quiz</span>
-      </button>
-
-      <button data-tab="solver" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 px-1 text-gray-500 transition-colors">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-        </svg>
-        <span class="text-[11px] font-semibold">Solver</span>
-      </button>
-    </div>
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bottom-btn active" data-tab="assignments" type="button">Tasks</button>
+    <button class="bottom-btn" data-tab="notices" type="button">Notices</button>
+    <button class="bottom-btn" data-tab="quizzes" type="button">Quiz</button>
+    <button class="bottom-btn" data-tab="solver" type="button">Solver</button>
   </nav>
 
-  <!-- ==================== APPLICATION LOGIC ==================== -->
   <script>
-    // ---------- 1. DATA ----------
-    const assignmentsData = [
-      {
-        id: 1,
-        title: 'Cell Division & Mitosis Lab Report',
-        subject: 'Biology',
-        dueDate: 'Dec 28, 2026',
-        priority: 'High',
-        completed: false
-      },
-      {
-        id: 2,
-        title: 'Crop Rotation & Soil Nitrogen Essay',
-        subject: 'Agriculture',
-        dueDate: 'Dec 30, 2026',
-        priority: 'High',
-        completed: false
-      },
-      {
-        id: 3,
-        title: 'Acids, Bases & Salts Worksheet',
-        subject: 'Chemistry',
-        dueDate: 'Jan 03, 2027',
-        priority: 'Medium',
-        completed: false
-      },
-      {
-        id: 4,
-        title: 'Linear Motion Practice Problems',
-        subject: 'Physics',
-        dueDate: 'Jan 05, 2027',
-        priority: 'Low',
-        completed: false
-      }
+    const ASSIGNMENTS = [
+      { id: "a1", title: "Cell Division & Mitosis Summary Notes", subject: "Biology", due: "Due Friday", priority: "high" },
+      { id: "a2", title: "Soil Fertility & Composting Worksheet", subject: "Agriculture", due: "Due Monday", priority: "normal" },
+      { id: "a3", title: "Balancing Chemical Equations Set B", subject: "Chemistry", due: "Due Wednesday", priority: "high" },
+      { id: "a4", title: "Vectors & Projectile Motion Lab Review", subject: "Physics", due: "Due Next Week", priority: "normal" }
     ];
 
-    const noticesData = [
-      {
-        title: 'Practical Session',
-        date: 'Dec 23, 2026',
-        body: 'All Biology students should bring their lab coats and drawing books for the starch test practical session.'
-      },
-      {
-        title: 'Study Tip',
-        date: 'Dec 21, 2026',
-        body: 'Spend 45 minutes daily revising one core topic and finish with 3 quick practice questions to lock in memory.'
-      },
-      {
-        title: 'Important Notice',
-        date: 'Dec 19, 2026',
-        body: 'Please ensure that all pending holiday assignments are checked off and ready before the new term opens.'
-      },
-      {
-        title: 'Mock Exam Notice',
-        date: 'Dec 15, 2026',
-        body: 'Mocks will cover Term 1 through Term 3 core topics in Biology, Agriculture, Chemistry, Physics, and Mathematics.'
-      }
+    const NOTICES = [
+      { title: "Offline Study Reminder", date: "Term Update", body: "Core pages and practice tools stay accessible once cached by your service worker. Reopen the app after updates to activate the latest version." },
+      { title: "Exam Revision Tip", date: "Study Guide", body: "Attempt timed quizzes before checking notes, and double-check signs when substituting negative coefficients into the quadratic formula." }
     ];
 
-    const quizQuestions = [
+    const QUIZZES = [
       {
-        subject: 'Biology',
-        question: 'What is the main difference between mitosis and meiosis?',
-        options: [
-          'Mitosis produces two identical cells; meiosis produces four genetically different gametes',
-          'Mitosis occurs only in plants; meiosis occurs only in animals',
-          'Mitosis reduces chromosome number by half; meiosis keeps it the same',
-          'Mitosis produces four cells; meiosis produces two identical cells'
-        ],
+        id: "q1",
+        question: "What is the discriminant formula for ax² + bx + c = 0?",
+        options: ["b² - 4ac", "b² + 4ac", "-b ± 2a"],
         answer: 0
       },
       {
-        subject: 'Agriculture',
-        question: 'Why are legumes always included in a crop rotation cycle?',
-        options: [
-          'They prevent all insect pests automatically',
-          'They fix atmospheric nitrogen into the soil through root nodules',
-          'They require no water to grow',
-          'They stop soil erosion completely without cover crops'
-        ],
+        id: "q2",
+        question: "Which organelle is primarily responsible for ATP synthesis in eukaryotic cells?",
+        options: ["Ribosome", "Mitochondrion", "Golgi apparatus"],
         answer: 1
       },
       {
-        subject: 'Biology',
-        question: 'Which cell organelle is responsible for releasing energy in a cell?',
-        options: ['Ribosome', 'Mitochondrion', 'Golgi apparatus', 'Nucleolus'],
-        answer: 1
-      },
-      {
-        subject: 'Biology',
-        question: 'Which reagent is used to test for the presence of starch in a green leaf?',
-        options: ['Benedict’s solution', 'Iodine solution', 'Biuret reagent', 'Ethanol emulsion'],
+        id: "q3",
+        question: "When b² - 4ac = 0, a quadratic equation has:",
+        options: ["Two complex roots", "One repeated real root", "No vertex"],
         answer: 1
       }
     ];
 
-    // ---------- 2. STATE ----------
-    let currentFilter = 'All';
-    let quizIndex = 0;
-    let quizScore = 0;
-    let questionAnswered = false;
+    const STORAGE_KEY = "smart_tutor_done_v1";
+    let doneIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let activeSubject = "All";
+    let quizAnswers = {};
 
-    // ---------- 3. TAB NAVIGATION ----------
-    const tabSections = {
-      assignments: document.getElementById('tab-assignments'),
-      notices: document.getElementById('tab-notices'),
-      quizzes: document.getElementById('tab-quizzes'),
-      solver: document.getElementById('tab-solver')
-    };
-
-    function switchTab(tabName) {
-      // Show active section, hide others
-      Object.entries(tabSections).forEach(([key, section]) => {
-        if (key === tabName) {
-          section.classList.remove('hidden');
-        } else {
-          section.classList.add('hidden');
-        }
+    function switchTab(tabId) {
+      document.querySelectorAll(".section").forEach((el) => el.classList.toggle("active", el.id === tabId));
+      document.querySelectorAll(".nav-btn, .bottom-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
       });
-
-      // Update Desktop nav styling
-      document.querySelectorAll('.nav-btn-desktop').forEach((btn) => {
-        const isActive = btn.dataset.tab === tabName;
-        btn.classList.toggle('border-white', isActive);
-        btn.classList.toggle('text-white', isActive);
-        btn.classList.toggle('border-transparent', !isActive);
-        btn.classList.toggle('text-crimson-100', !isActive);
-      });
-
-      // Update Mobile nav styling
-      document.querySelectorAll('.nav-btn-mobile').forEach((btn) => {
-        const isActive = btn.dataset.tab === tabName;
-        btn.classList.toggle('text-crimson-700', isActive);
-        btn.classList.toggle('text-gray-500', !isActive);
-      });
-
-      // Scroll smoothly to top when switching tabs on mobile
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.querySelectorAll('[data-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // ---------- 4. ASSIGNMENTS ----------
-    function getPriorityBadgeClass(priority) {
-      if (priority === 'High') return 'bg-red-100 text-red-800 border-red-200';
-      if (priority === 'Medium') return 'bg-amber-100 text-amber-800 border-amber-200';
-      return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+    function renderSubjects() {
+      const subjects = ["All", ...new Set(ASSIGNMENTS.map((a) => a.subject))];
+      const wrap = document.getElementById("subjectChips");
+      wrap.innerHTML = "";
+      subjects.forEach((subj) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `chip ${activeSubject === subj ? "active" : ""}`;
+        btn.textContent = subj;
+        btn.addEventListener("click", () => {
+          activeSubject = subj;
+          renderSubjects();
+          renderAssignments();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderAssignments() {
+      const list = document.getElementById("assignmentsList");
+      const items = activeSubject === "All"
+        ? ASSIGNMENTS
+        : ASSIGNMENTS.filter((a) => a.subject === activeSubject);
+
+      list.innerHTML = items.map((a) => {
+        const checked = doneIds.has(a.id);
+        return `
+          <div class="card">
+            <div class="assignment-row">
+              <input type="checkbox" data-id="${a.id}" ${checked ? "checked" : ""} />
+              <div>
+                <p class="assignment-title ${checked ? "done" : ""}">${a.title}</p>
+                <div class="meta">
+                  <span class="pill">${a.subject}</span>
+                  <span class="pill">${a.due}</span>
+                  <span class="pill ${a.priority === "high" ? "high" : ""}">${a.priority === "high" ? "High Priority" : "Standard"}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll('input[type="checkbox"]').forEach((box) => {
+        box.addEventListener("change", () => {
+          if (box.checked) doneIds.add(box.dataset.id);
+          else doneIds.delete(box.dataset.id);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneIds]));
+          renderAssignments();
+          updateProgress();
+        });
+      });
     }
 
     function updateProgress() {
-      const done = assignmentsData.filter((a) => a.completed).length;
-      const total = assignmentsData.length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-
-      document.getElementById('progressBar').style.width = `${pct}%`;
-      document.getElementById('progressText').textContent = `${done} of ${total} completed`;
-      document.getElementById('headerProgress').textContent = `${done}/${total} Done`;
+      const total = ASSIGNMENTS.length;
+      const done = ASSIGNMENTS.filter((a) => doneIds.has(a.id)).length;
+      document.getElementById("progressText").textContent = `${done} / ${total} completed`;
+      document.getElementById("progressFill").style.width = `${(done / total) * 100}%`;
     }
 
-    func
+    function renderNotices() {
+      document.getElementById("noticesList").innerHTML = NOTICES.map((n) => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; gap:0.5rem; margin-bottom:0.35rem;">
+            <strong>${n.title}</strong>
+            <span class="pill">${n.date}</span>
+          </div>
+          <p style="margin:0; color:var(--muted); line-height:1.5;">${n.body}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderQuizzes() {
+      const list = document.getElementById("quizList");
+      let score = 0;
+
+      list.innerHTML = QUIZZES.map((q, idx) => {
+        const picked = quizAnswers[q.id];
+        if (picked === q.answer) score += 1;
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          let cls = "quiz-option";
+          if (picked !== undefined) {
+            if (optIdx === q.answer) cls += " correct";
+            else if (optIdx === picked) cls += " wrong";
+          }
+          return `<button type="button" class="${cls}" data-qid="${q.id}" data-opt="${optIdx}">${opt}</button>`;
+        }).join("");
+
+        return `
+          <div class="card">
+            <strong>${idx + 1}. ${q.question}</strong>
+            ${optionsHtml}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("quizScore").textContent = `Score: ${score} / ${QUIZZES.length}`;
+
+      list.querySelectorAll(".quiz-option").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          quizAnswers[btn.dataset.qid] = Number(btn.dataset.opt);
+          renderQuizzes();
+        });
+      });
+    }
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      quizAnswers = {};
+      renderQuizzes();
+    });
+
+    const fmt = (n) => Number(n.toFixed(4)).toString();
+
+    function solveQuadratic() {
+      const a = parseFloat(document.getElementById("qA").value);
+      const b = parseFloat(document.getElementById("qB").value);
+      const c = parseFloat(document.getElementById("qC").value);
+      const out = document.getElementById("solverOutput");
+
+      if ([a, b, c].some(Number.isNaN)) {
+        out.textContent = "Please enter valid numbers for a, b, and c.";
+        return;
+      }
+      if (a === 0) {
+        out.textContent = "Not a quadratic equation (a cannot be 0).";
+        return;
+      }
+
+      const d = b * b - 4 * a * c;
+      const vx = -b / (2 * a);
+      const vy = a * vx * vx + b * vx + c;
+      const lines = [
+        `Equation: ${fmt(a)}x² + ${fmt(b)}x + ${fmt(c)} = 0`,
+        `Discriminant (b² - 4ac) = ${fmt(d)}`,
+        `Vertex: (${fmt(vx)}, ${fmt(vy)})`
+      ];
+
+      if (d > 0) {
+        const s = Math.sqrt(d);
+        lines.push(
+          "Nature: Two distinct real roots",
+          `x₁ = ${fmt((-b + s) / (2 * a))}`,
+          `x₂ = ${fmt((-b - s) / (2 * a))}`
+        );
+      } else if (d === 0) {
+        lines.push("Nature: One repeated real root", `x = ${fmt(vx)}`);
+      } else {
+        const real = -b / (2 * a);
+        const imag = Math.sqrt(-d) / (2 * a);
+        lines.push(
+          "Nature: Two complex roots",
+          `x₁ = ${fmt(real)} + ${fmt(imag)}i`,
+          `x₂ = ${fmt(real)} - ${fmt(imag)}i`
+        );
+      }
+      out.textContent = lines.join("\n");
+    }
+
+    document.getElementById("solveBtn").addEventListener("click", solveQuadratic);
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("qA").value = btn.dataset.a;
+        document.getElementById("qB").value = btn.dataset.b;
+        document.getElementById("qC").value = btn.dataset.c;
+        solveQuadratic();
+      });
+    });
+
+    renderSubjects();
+    renderAssignments();
+    updateProgress();
+    renderNotices();
+    renderQuizzes();
+  </script>
+</body>
+</html>
+
