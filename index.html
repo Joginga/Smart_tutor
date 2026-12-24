@@ -1,1222 +1,423 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head><link rel="manifest" href="/Smart_tutor/manifest.webmanifest">
-<meta name="theme-color" content="#b91c1c">
-  
+<html lang="en">
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Tutor — Classroom Hub & Student Portal</title>
+  <meta name="theme-color" content="#b91c1c" />
+  <title>Smart Tutor | Student Study Hub</title>
+
+  <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Configure Tailwind with Smart Tutor Crimson Palette -->
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
           colors: {
             crimson: {
-              50: '#ffebee',
-              100: '#ffcdd2',
-              200: '#ef9a9a',
-              300: '#e57373',
-              400: '#ef5350',
-              500: '#d32f2f',
-              600: '#C62828',
-              700: '#B71C1C',
-              800: '#8E1616',
-              900: '#640E0E',
+              50: '#fef2f2',
+              100: '#fee2e2',
+              200: '#fecaca',
+              300: '#fca5a5',
+              400: '#f87171',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
             }
           }
         }
       }
     };
   </script>
+
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .modal-backdrop {
-      background-color: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
+    /* Smooth tab panel fade-in animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .line-clamp-2 {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .tab-panel {
+      animation: fadeIn 0.22s ease-out;
+    }
+    /* Custom scrollbar hide for mobile filter chips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body class="bg-white text-slate-800 antialiased selection:bg-crimson-100 selection:text-crimson-800">
+<body class="bg-white text-gray-900 font-sans antialiased min-h-screen flex flex-col pb-20 md:pb-8">
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
-    <div class="flex items-center gap-3 rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-medium text-white shadow-xl border border-slate-700">
-      <span id="toast-icon" class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-crimson-600 text-xs font-bold">✓</span>
-      <span id="toast-message">Action completed</span>
-    </div>
-  </div>
-
-  <!-- 1. HEADER / STICKY NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-      <!-- Brand Logo -->
-      <a href="#home" class="flex items-center gap-2.5 group shrink-0">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-crimson-600 text-white shadow-md shadow-crimson-600/25 transition-transform group-hover:scale-105">
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L1 9l11 6 9-4.91V17M5 13.18v4L12 21l7-3.82v-4" />
+  <!-- Sticky Crimson Header -->
+  <header class="sticky top-0 z-30 bg-crimson-700 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Inline SVG Logo Mark -->
+        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
           </svg>
         </div>
         <div>
-          <span class="block text-xl font-extrabold tracking-tight text-slate-900 leading-none">
-            Smart <span class="text-crimson-600">Tutor</span>
-          </span>
-          <span class="block text-[10px] font-semibold text-slate-500 tracking-wider uppercase mt-0.5">Student Learning Hub</span>
+          <h1 class="text-lg font-extrabold tracking-tight leading-tight">Smart Tutor</h1>
+          <p class="text-xs text-crimson-100 font-medium">Student Study Hub</p>
         </div>
-      </a>
+      </div>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-1">
-        <a href="#home" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700 transition-colors">Home</a>
-        <a href="#resources" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700 transition-colors">Resources</a>
-        <a href="#assignments" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700 transition-colors">Assignments</a>
-        <a href="#quizzes" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700 transition-colors">Quizzes</a>
-        <a href="#announcements" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700 transition-colors">Announcements</a>
-        <a href="#timetable" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700 transition-colors">Timetable</a>
-        <a href="#ask-tutor" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700 transition-colors">Ask Tutor</a>
-      </nav>
-
-      <!-- Action Button + Mobile Menu Toggle -->
-      <div class="flex items-center gap-2.5">
-        <button onclick="openModal('resourceModal')" class="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-crimson-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-crimson-700 active:scale-95 transition-all">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-          </svg>
-          Share Resource
-        </button>
-
-        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="inline-flex lg:hidden items-center justify-center rounded-xl border border-slate-200 p-2.5 text-slate-700 hover:bg-crimson-50 hover:text-crimson-700 transition-colors">
-          <svg id="menuIconOpen" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-          </svg>
-          <svg id="menuIconClose" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+      <!-- Progress Pill in Header -->
+      <div id="headerProgress" class="text-xs font-semibold bg-white/15 px-3 py-1.5 rounded-full">
+        0/4 Done
       </div>
     </div>
 
-    <!-- Mobile Navigation Menu -->
-    <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
-      <div class="flex flex-col space-y-1">
-        <a href="#home" class="mobile-link rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700">Home</a>
-        <a href="#resources" class="mobile-link rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700">Resources</a>
-        <a href="#assignments" class="mobile-link rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700">Assignments</a>
-        <a href="#quizzes" class="mobile-link rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700">Quizzes</a>
-        <a href="#announcements" class="mobile-link rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700">Announcements</a>
-        <a href="#timetable" class="mobile-link rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700">Timetable</a>
-        <a href="#ask-tutor" class="mobile-link rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-crimson-50 hover:text-crimson-700">Ask Tutor</a>
-        <button onclick="openModal('resourceModal'); toggleMobileMenu(false);" class="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-crimson-600 px-4 py-3 text-sm font-semibold text-white hover:bg-crimson-700">
-          + Share Resource
+    <!-- Desktop Top Tab Navigation -->
+    <nav class="hidden md:block bg-crimson-800/40 border-t border-white/10" aria-label="Main navigation">
+      <div class="max-w-4xl mx-auto px-4 flex gap-2">
+        <button data-tab="assignments" class="nav-btn-desktop px-4 py-2.5 text-sm font-semibold border-b-2 border-white text-white transition-colors">
+          Assignments
+        </button>
+        <button data-tab="notices" class="nav-btn-desktop px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-crimson-100 hover:text-white transition-colors">
+          Notices
+        </button>
+        <button data-tab="quizzes" class="nav-btn-desktop px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-crimson-100 hover:text-white transition-colors">
+          Quizzes
+        </button>
+        <button data-tab="solver" class="nav-btn-desktop px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-crimson-100 hover:text-white transition-colors">
+          Quadratic Solver
         </button>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <main>
-    <!-- HERO SECTION -->
-    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-crimson-700 via-crimson-600 to-crimson-800 text-white">
-      <div class="pointer-events-none absolute inset-0 opacity-10">
-        <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-          <defs>
-            <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="white" stroke-width="1" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-5">
+
+    <!-- ==================== 1. ASSIGNMENTS SECTION ==================== -->
+    <section id="tab-assignments" class="tab-panel" aria-labelledby="assignments-heading">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+        <div>
+          <h2 id="assignments-heading" class="text-xl font-bold text-gray-900">Assignments</h2>
+          <p class="text-sm text-gray-600">Track your upcoming coursework and mark tasks complete.</p>
+        </div>
+        <!-- Completion Counter Card -->
+        <div class="bg-crimson-50 border border-crimson-200 rounded-xl px-4 py-2 flex items-center gap-3 self-start sm:self-auto">
+          <div class="w-24 h-2 bg-crimson-100 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-crimson-700 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <span id="progressText" class="text-xs font-bold text-crimson-800 whitespace-nowrap">0 of 4 completed</span>
+        </div>
       </div>
 
-      <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div class="grid items-center gap-10 lg:grid-cols-12">
-          <div class="lg:col-span-7 text-center lg:text-left">
-            <div class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-crimson-50 backdrop-blur-sm border border-white/20">
-              <span class="h-2 w-2 rounded-full bg-white animate-pulse"></span>
-              Academic Learning Portal · Term 2026
-            </div>
-            <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.1]">
-              Learn Smarter with <span class="underline decoration-white/40 underline-offset-8">Smart Tutor</span>
-            </h1>
-            <p class="mt-5 max-w-2xl text-base sm:text-lg text-crimson-50/95 mx-auto lg:mx-0">
-              Your all-in-one classroom hub for shared notes, past papers, interactive practice quizzes, assignments, revision timetables, and direct tutor Q&amp;A.
-            </p>
-            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
-              <a href="#resources" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-crimson-700 shadow-lg hover:bg-crimson-50 active:scale-95 transition-all">
-                Browse Resources
-              </a>
-              <a href="#quizzes" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/40 bg-white/10 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/20 active:scale-95 transition-all">
-                Take a Practice Quiz
-              </a>
-            </div>
-          </div>
+      <!-- Subject Filter Chips -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-4" role="tablist" aria-label="Filter assignments by subject">
+        <button data-filter="All" class="filter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-crimson-700 text-white shadow-sm shrink-0 transition-colors">All</button>
+        <button data-filter="Biology" class="filter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-crimson-50 text-crimson-800 border border-crimson-200 hover:bg-crimson-100 shrink-0 transition-colors">Biology</button>
+        <button data-filter="Agriculture" class="filter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-crimson-50 text-crimson-800 border border-crimson-200 hover:bg-crimson-100 shrink-0 transition-colors">Agriculture</button>
+        <button data-filter="Chemistry" class="filter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-crimson-50 text-crimson-800 border border-crimson-200 hover:bg-crimson-100 shrink-0 transition-colors">Chemistry</button>
+        <button data-filter="Physics" class="filter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-crimson-50 text-crimson-800 border border-crimson-200 hover:bg-crimson-100 shrink-0 transition-colors">Physics</button>
+      </div>
 
-          <div class="lg:col-span-5">
-            <div class="rounded-2xl bg-white p-6 text-slate-800 shadow-2xl border border-white/20">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                <div class="flex items-center gap-3">
-                  <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-crimson-50 text-crimson-600">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h2 class="text-sm font-bold text-slate-900">Classroom Snapshot</h2>
-                    <p class="text-xs text-slate-500">Everything updated locally in real time</p>
-                  </div>
-                </div>
-                <span class="rounded-full bg-crimson-50 px-3 py-1 text-xs font-semibold text-crimson-700">Live</span>
-              </div>
+      <!-- Assignments List Container -->
+      <div id="assignmentsList" class="grid gap-3 sm:grid-cols-2"></div>
+    </section>
 
-              <div class="mt-4 rounded-xl bg-crimson-50/70 p-4 border border-crimson-100">
-                <p class="text-xs font-bold uppercase tracking-wider text-crimson-700 mb-1">Revision Focus</p>
-                <p class="text-sm text-slate-700 leading-relaxed">
-                  Review your Biology <strong>Cell Division</strong> notes and try the interactive quiz below before the practical session this week.
-                </p>
-              </div>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <a href="#timetable" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-crimson-50 hover:text-crimson-700 transition-colors">View Timetable →</a>
-                <a href="#ask-tutor" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-crimson-50 hover:text-crimson-700 transition-colors">Ask a Question →</a>
-              </div>
-            </div>
-          </div>
+    <!-- ==================== 2. NOTICES SECTION ==================== -->
+    <section id="tab-notices" class="tab-panel hidden" aria-labelledby="notices-heading">
+      <div class="mb-4">
+        <h2 id="notices-heading" class="text-xl font-bold text-gray-900">Notices &amp; Study Tips</h2>
+        <p class="text-sm text-gray-600">Latest school updates, exam alerts, and revision advice.</p>
+      </div>
+
+      <!-- Notices List Container -->
+      <div id="noticesList" class="grid gap-3 sm:grid-cols-2"></div>
+    </section>
+
+    <!-- ==================== 3. QUIZZES SECTION ==================== -->
+    <section id="tab-quizzes" class="tab-panel hidden" aria-labelledby="quizzes-heading">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 id="quizzes-heading" class="text-xl font-bold text-gray-900">Practice Quiz</h2>
+          <p class="text-sm text-gray-600">Biology &amp; Agriculture quick check with instant feedback.</p>
         </div>
+        <div id="quizScoreBadge" class="bg-crimson-50 border border-crimson-200 text-crimson-800 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">
+          Score: 0 / 4
+        </div>
+      </div>
+
+      <!-- Quiz Card -->
+      <div id="quizContainer" class="bg-crimson-50 border border-crimson-200 rounded-2xl p-5 shadow-sm">
+        <!-- Populated dynamically by JavaScript -->
       </div>
     </section>
 
-    <!-- QUICK SUMMARY STATS BAR -->
-    <section class="relative -mt-7 z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div class="rounded-2xl bg-white p-5 shadow-md shadow-slate-200/70 border border-slate-200 flex items-center gap-4">
-          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-crimson-50 text-crimson-600">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-            </svg>
+    <!-- ==================== 4. QUADRATIC SOLVER SECTION ==================== -->
+    <section id="tab-solver" class="tab-panel hidden" aria-labelledby="solver-heading">
+      <div class="mb-4">
+        <h2 id="solver-heading" class="text-xl font-bold text-gray-900">Quadratic Equation Solver</h2>
+        <p class="text-sm text-gray-600">Solve equations in the form <strong class="text-gray-900">ax² + bx + c = 0</strong> with full steps.</p>
+      </div>
+
+      <div class="bg-crimson-50 border border-crimson-200 rounded-2xl p-5 shadow-sm">
+        <!-- Coefficient Inputs -->
+        <div class="grid grid-cols-3 gap-3 mb-4">
+          <div>
+            <label for="coefA" class="block text-sm font-bold text-gray-800 mb-1">a</label>
+            <input id="coefA" type="number" step="any" value="1"
+              class="w-full px-3 py-2.5 text-base font-medium bg-white border border-crimson-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-crimson-700 focus:border-crimson-700" />
           </div>
           <div>
-            <p id="statResources" class="text-2xl font-extrabold text-slate-900">0</p>
-            <p class="text-xs font-medium text-slate-500">Resources Shared</p>
-          </div>
-        </div>
-
-        <div class="rounded-2xl bg-white p-5 shadow-md shadow-slate-200/70 border border-slate-200 flex items-center gap-4">
-          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-crimson-50 text-crimson-600">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
-            </svg>
+            <label for="coefB" class="block text-sm font-bold text-gray-800 mb-1">b</label>
+            <input id="coefB" type="number" step="any" value="-5"
+              class="w-full px-3 py-2.5 text-base font-medium bg-white border border-crimson-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-crimson-700 focus:border-crimson-700" />
           </div>
           <div>
-            <p id="statAssignments" class="text-2xl font-extrabold text-slate-900">0</p>
-            <p class="text-xs font-medium text-slate-500">Active Assignments</p>
+            <label for="coefC" class="block text-sm font-bold text-gray-800 mb-1">c</label>
+            <input id="coefC" type="number" step="any" value="6"
+              class="w-full px-3 py-2.5 text-base font-medium bg-white border border-crimson-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-crimson-700 focus:border-crimson-700" />
           </div>
         </div>
 
-        <div class="rounded-2xl bg-white p-5 shadow-md shadow-slate-200/70 border border-slate-200 flex items-center gap-4">
-          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-crimson-50 text-crimson-600">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
-            </svg>
-          </div>
-          <div>
-            <p id="statQuizzes" class="text-2xl font-extrabold text-slate-900">3</p>
-            <p class="text-xs font-medium text-slate-500">Practice Quizzes</p>
-          </div>
-        </div>
-
-        <div class="rounded-2xl bg-white p-5 shadow-md shadow-slate-200/70 border border-slate-200 flex items-center gap-4">
-          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-crimson-50 text-crimson-600">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
-            </svg>
-          </div>
-          <div>
-            <p id="statAnnouncements" class="text-2xl font-extrabold text-slate-900">0</p>
-            <p class="text-xs font-medium text-slate-500">Upcoming Notices</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. EXPANDED RESOURCE HUB -->
-    <section id="resources" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Study Library</span>
-          <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">Resource Hub</h2>
-          <p class="mt-2 text-slate-600 max-w-2xl">
-            Filter class notes, revision guides, practical lab manuals, videos, and past papers across all subjects.
-          </p>
-        </div>
-        <button onclick="openModal('resourceModal')" class="inline-flex items-center justify-center gap-2 rounded-xl bg-crimson-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-crimson-700 active:scale-95 transition-all shrink-0">
-          + Share Resource
-        </button>
-      </div>
-
-      <!-- Category & Subject Filters + Search -->
-      <div class="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div id="categoryFilters" class="flex flex-wrap gap-2">
-          <button data-category="All" class="filter-btn rounded-xl bg-crimson-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all">All</button>
-          <button data-category="Notes" class="filter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-crimson-300 hover:text-crimson-700 transition-all">Notes</button>
-          <button data-category="Revision Guides" class="filter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-crimson-300 hover:text-crimson-700 transition-all">Revision Guides</button>
-          <button data-category="Practical/Labs" class="filter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-crimson-300 hover:text-crimson-700 transition-all">Practical/Labs</button>
-          <button data-category="Videos" class="filter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-crimson-300 hover:text-crimson-700 transition-all">Videos</button>
-          <button data-category="Past Papers" class="filter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-crimson-300 hover:text-crimson-700 transition-all">Past Papers</button>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-3">
-          <select id="subjectFilter" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 focus:border-crimson-500 focus:outline-none focus:ring-2 focus:ring-crimson-100">
-            <option value="All">All Subjects</option>
-            <option value="Biology">Biology</option>
-            <option value="Agriculture">Agriculture</option>
-            <option value="Chemistry">Chemistry</option>
-            <option value="Physics">Physics</option>
-            <option value="General Science">General Science</option>
-          </select>
-          <div class="relative">
-            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-            </svg>
-            <input id="searchResources" type="text" placeholder="Search resources..." class="w-full sm:w-56 rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-800 placeholder-slate-400 focus:border-crimson-500 focus:outline-none focus:ring-2 focus:ring-crimson-100" />
-          </div>
-        </div>
-      </div>
-
-      <div id="resourcesGrid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
-      <div id="resourcesEmpty" class="hidden mt-8 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-12 text-center">
-        <p class="text-base font-semibold text-slate-700">No resources match your current filters.</p>
-        <p class="mt-1 text-sm text-slate-500">Try a different category/subject or click "+ Share Resource" to add one.</p>
-      </div>
-    </section>
-
-    <!-- 3. INTERACTIVE PRACTICE QUIZZES SECTION -->
-    <section id="quizzes" class="border-y border-slate-200 bg-slate-50/80 py-16">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Self-Check</span>
-            <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">Interactive Practice Quizzes</h2>
-            <p class="mt-2 text-slate-600">Pick a topic, test your understanding, and get instant explanations for every question.</p>
-          </div>
-          <div id="quizTopicTabs" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <div class="mt-8 mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-          <!-- Progress Header -->
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
-            <span id="quizProgressLabel">Question 1 of 4</span>
-            <span id="quizScoreBadge" class="text-crimson-700 font-bold">Score: 0</span>
-          </div>
-          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
-            <div id="quizProgressBar" class="h-full rounded-full bg-crimson-600 transition-all duration-300" style="width: 25%"></div>
-          </div>
-
-          <!-- Active Question Container -->
-          <div id="quizBody" class="mt-6"></div>
-
-          <!-- Quiz Summary Container -->
-          <div id="quizResult" class="hidden mt-6 text-center py-6">
-            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-crimson-50 text-crimson-600 text-2xl font-extrabold border-2 border-crimson-200" id="quizFinalScoreCircle">0/0</div>
-            <h3 id="quizResultTitle" class="mt-4 text-2xl font-extrabold text-slate-900">Great effort!</h3>
-            <p id="quizResultText" class="mt-2 text-sm text-slate-600 max-w-md mx-auto"></p>
-            <button onclick="restartQuiz()" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-crimson-600 px-6 py-3 text-sm font-semibold text-white hover:bg-crimson-700 active:scale-95 transition-all">
-              Retake Quiz
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. ENHANCED ASSIGNMENT TRACKER -->
-    <section id="assignments" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Deadlines</span>
-          <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">Assignment Tracker</h2>
-          <p class="mt-2 text-slate-600">Track homework, lab reports, and revision tasks with priority tags and completion status.</p>
-        </div>
-        <button onclick="openModal('assignmentModal')" class="inline-flex items-center justify-center gap-2 rounded-xl bg-crimson-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-crimson-700 active:scale-95 transition-all shrink-0">
-          + Add Assignment
-        </button>
-      </div>
-
-      <div class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div class="overflow-x-auto">
-          <table class="w-full min-w-[700px] text-left text-sm">
-            <thead class="border-b border-slate-200 bg-crimson-50 text-xs font-bold uppercase tracking-wider text-crimson-800">
-              <tr>
-                <th class="px-6 py-4">Assignment</th>
-                <th class="px-6 py-4">Subject</th>
-                <th class="px-6 py-4">Due Date</th>
-                <th class="px-6 py-4">Priority</th>
-                <th class="px-6 py-4">Status</th>
-                <th class="px-6 py-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="assignmentsTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. CLASS TIMETABLE & STUDY SCHEDULE -->
-    <section id="timetable" class="border-y border-slate-200 bg-slate-50/80 py-16">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Weekly Schedule</span>
-            <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">Class Timetable &amp; Study Schedule</h2>
-            <p class="mt-2 text-slate-600">Highlight a subject below to quickly spot its lesson and revision slots.</p>
-          </div>
-          <div id="timetableFilters" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <div class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[820px] border-collapse text-left text-sm">
-              <thead>
-                <tr class="bg-crimson-700 text-white text-xs font-bold uppercase tracking-wider">
-                  <th class="px-4 py-3.5 border-r border-crimson-600">Time</th>
-                  <th class="px-4 py-3.5 border-r border-crimson-600">Monday</th>
-                  <th class="px-4 py-3.5 border-r border-crimson-600">Tuesday</th>
-                  <th class="px-4 py-3.5 border-r border-crimson-600">Wednesday</th>
-                  <th class="px-4 py-3.5 border-r border-crimson-600">Thursday</th>
-                  <th class="px-4 py-3.5">Friday</th>
-                </tr>
-              </thead>
-              <tbody id="timetableBody" class="divide-y divide-slate-200"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. ANNOUNCEMENTS & NOTICE BOARD -->
-    <section id="announcements" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Stay Updated</span>
-          <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">Announcements &amp; Notice Board</h2>
-          <p class="mt-2 text-slate-600">Practical schedules, holiday revision tips, and important class reminders.</p>
-        </div>
-        <button onclick="openModal('announcementModal')" class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-crimson-600 bg-white px-5 py-2.5 text-sm font-semibold text-crimson-700 hover:bg-crimson-600 hover:text-white active:scale-95 transition-all shrink-0">
-          + Post Announcement
-        </button>
-      </div>
-
-      <div id="announcementsList" class="mt-8 grid gap-5 md:grid-cols-2"></div>
-    </section>
-
-    <!-- 7. ASK THE TUTOR (STUDENT Q&A SECTION) -->
-    <section id="ask-tutor" class="border-t border-slate-200 bg-slate-50/80 py-16">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid gap-10 lg:grid-cols-12">
-          <!-- Student Question Form -->
-          <div class="lg:col-span-5">
-            <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Student Q&amp;A</span>
-            <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">Ask the Tutor</h2>
-            <p class="mt-2 text-slate-600">Submit a question anytime. Your teacher can mark it answered and post a reply right in the feed.</p>
-
-            <form id="questionForm" class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-              <div>
-                <label for="qName" class="block text-sm font-semibold text-slate-700 mb-1">Your Name</label>
-                <input id="qName" type="text" required placeholder="e.g., David Kamau" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none focus:ring-2 focus:ring-crimson-100" />
-              </div>
-              <div>
-                <label for="qSubject" class="block text-sm font-semibold text-slate-700 mb-1">Subject</label>
-                <select id="qSubject" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none focus:ring-2 focus:ring-crimson-100">
-                  <option>Biology</option>
-                  <option>Agriculture</option>
-                  <option>Chemistry</option>
-                  <option>Physics</option>
-                  <option>General Science</option>
-                </select>
-              </div>
-              <div>
-                <label for="qText" class="block text-sm font-semibold text-slate-700 mb-1">Your Question</label>
-                <textarea id="qText" rows="4" required placeholder="Type your question clearly..." class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none focus:ring-2 focus:ring-crimson-100 resize-none"></textarea>
-              </div>
-              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-crimson-600 px-6 py-3 text-sm font-semibold text-white hover:bg-crimson-700 active:scale-95 transition-all">
-                Submit Question
-              </button>
-            </form>
-          </div>
-
-          <!-- Q&A Feed -->
-          <div class="lg:col-span-7">
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-lg font-bold text-slate-900">Recent Student Questions</h3>
-              <span id="qaCountBadge" class="rounded-full bg-crimson-50 px-3 py-1 text-xs font-semibold text-crimson-700 border border-crimson-100">0 Questions</span>
-            </div>
-            <div id="qaFeed" class="space-y-4"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 8. FOOTER -->
-  <footer class="bg-slate-900 text-slate-300 border-t-4 border-crimson-600">
-    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div class="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-        <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-crimson-600 text-white">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L1 9l11 6 9-4.91V17M5 13.18v4L12 21l7-3.82v-4" />
-            </svg>
-          </div>
-          <div>
-            <span class="block text-lg font-extrabold text-white leading-none">Smart <span class="text-crimson-400">Tutor</span></span>
-            <span class="block text-xs text-slate-400 mt-0.5">Red &amp; White Student Learning Portal</span>
-          </div>
-        </div>
-
-        <nav class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
-          <a href="#home" class="hover:text-white transition-colors">Home</a>
-          <a href="#resources" class="hover:text-white transition-colors">Resources</a>
-          <a href="#assignments" class="hover:text-white transition-colors">Assignments</a>
-          <a href="#quizzes" class="hover:text-white transition-colors">Quizzes</a>
-          <a href="#announcements" class="hover:text-white transition-colors">Announcements</a>
-          <a href="#timetable" class="hover:text-white transition-colors">Timetable</a>
-          <a href="#ask-tutor" class="hover:text-white transition-colors">Ask Tutor</a>
-        </nav>
-      </div>
-
-      <div class="mt-8 border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-        <p>&copy; 2026 Smart Tutor. All data is stored locally in your browser.</p>
-        <button onclick="openModal('resetModal')" class="rounded-lg border border-slate-700 px-3.5 py-2 font-semibold text-slate-200 hover:border-crimson-500 hover:text-white hover:bg-crimson-600/20 transition-colors">
-          Reset Demo Data
-        </button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- MODAL: SHARE RESOURCE -->
-  <div id="resourceModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="flex items-center justify-between bg-crimson-600 px-6 py-4 text-white">
-        <h3 class="text-lg font-bold">Share New Resource</h3>
-        <button onclick="closeModal('resourceModal')" class="rounded-lg p-1 hover:bg-white/20" aria-label="Close">✕</button>
-      </div>
-      <form id="resourceForm" class="p-6 space-y-4">
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Title</label>
-          <input id="resTitle" type="text" required placeholder="e.g., Mitosis & Meiosis Notes" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none focus:ring-2 focus:ring-crimson-100" />
-        </div>
-        <div class="grid gap-4 sm:grid-cols-3">
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">Subject</label>
-            <select id="resSubject" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-crimson-500 focus:outline-none">
-              <option>Biology</option>
-              <option>Agriculture</option>
-              <option>Chemistry</option>
-              <option>Physics</option>
-              <option>General Science</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">Category</label>
-            <select id="resCategory" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-crimson-500 focus:outline-none">
-              <option>Notes</option>
-              <option>Revision Guides</option>
-              <option>Practical/Labs</option>
-              <option>Videos</option>
-              <option>Past Papers</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">Grade / Form</label>
-            <input id="resGrade" type="text" required placeholder="e.g., Form 3" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-crimson-500 focus:outline-none" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Description</label>
-          <textarea id="resDesc" rows="3" required placeholder="Short summary of what this resource covers..." class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none resize-none"></textarea>
-        </div>
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">URL / Link (optional)</label>
-          <input id="resLink" type="url" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none" />
-        </div>
-        <div class="flex justify-end gap-3 pt-2">
-          <button type="button" onclick="closeModal('resourceModal')" class="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-          <button type="submit" class="rounded-xl bg-crimson-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-crimson-700">Publish Resource</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: ADD ASSIGNMENT -->
-  <div id="assignmentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="flex items-center justify-between bg-crimson-600 px-6 py-4 text-white">
-        <h3 class="text-lg font-bold">Add New Assignment</h3>
-        <button onclick="closeModal('assignmentModal')" class="rounded-lg p-1 hover:bg-white/20" aria-label="Close">✕</button>
-      </div>
-      <form id="assignmentForm" class="p-6 space-y-4">
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Assignment Title</label>
-          <input id="asgTitle" type="text" required placeholder="e.g., Acid-Base Titration Report" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none" />
-        </div>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">Subject</label>
-            <select id="asgSubject" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none">
-              <option>Biology</option>
-              <option>Agriculture</option>
-              <option>Chemistry</option>
-              <option>Physics</option>
-              <option>General Science</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">Priority</label>
-            <select id="asgPriority" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none">
-              <option>High</option>
-              <option>Medium</option>
-              <option>Low</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Due Date</label>
-          <input id="asgDue" type="text" required placeholder="e.g., Jan 08, 2027" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none" />
-        </div>
-        <div class="flex justify-end gap-3 pt-2">
-          <button type="button" onclick="closeModal('assignmentModal')" class="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-          <button type="submit" class="rounded-xl bg-crimson-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-crimson-700">Save Assignment</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: POST ANNOUNCEMENT -->
-  <div id="announcementModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="flex items-center justify-between bg-crimson-600 px-6 py-4 text-white">
-        <h3 class="text-lg font-bold">Post Announcement</h3>
-        <button onclick="closeModal('announcementModal')" class="rounded-lg p-1 hover:bg-white/20" aria-label="Close">✕</button>
-      </div>
-      <form id="announcementForm" class="p-6 space-y-4">
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Title</label>
-          <input id="annTitle" type="text" required placeholder="e.g., Holiday Revision Timetable" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Tag</label>
-          <select id="annTag" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none">
-            <option>Important</option>
-            <option>Exam Notice</option>
-            <option>Practical Session</option>
-            <option>Revision Tip</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Message</label>
-          <textarea id="annBody" rows="4" required placeholder="Write your notice for students..." class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-crimson-500 focus:outline-none resize-none"></textarea>
-        </div>
-        <div class="flex justify-end gap-3 pt-2">
-          <button type="button" onclick="closeModal('announcementModal')" class="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-          <button type="submit" class="rounded-xl bg-crimson-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-crimson-700">Post Notice</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: RESET DEMO DATA CONFIRMATION (No browser confirm()) -->
-  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl border border-slate-200 p-6">
-      <h3 class="text-lg font-bold text-slate-900">Reset Demo Data?</h3>
-      <p class="mt-2 text-sm text-slate-600">This will restore all default Smart Tutor resources, assignments, announcements, and student questions.</p>
-      <div class="mt-6 flex justify-end gap-3">
-        <button onclick="closeModal('resetModal')" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-        <button onclick="resetDemoData()" class="rounded-xl bg-crimson-600 px-4 py-2 text-sm font-semibold text-white hover:bg-crimson-700">Restore Defaults</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // ==================== DEFAULT DATA ====================
-    const DEFAULT_RESOURCES = [
-      { id: 'r1', title: 'Cell Division Notes (Mitosis & Meiosis)', subject: 'Biology', category: 'Notes', grade: 'Form 3', description: 'Concise summary of mitosis and meiosis stages, crossing over, and significance in living organisms.', link: '#' },
-      { id: 'r2', title: 'Soil Conservation Practical Guide', subject: 'Agriculture', category: 'Practical/Labs', grade: 'Form 2', description: 'Step-by-step field practical guide covering terracing, mulching, strip cropping, and contour ploughing.', link: '#' },
-      { id: 'r3', title: 'KCSE Paper 1 & 2 Revision Tips', subject: 'General Science', category: 'Revision Guides', grade: 'Form 4', description: 'Exam strategies, command word breakdowns, and time management tips for Science papers.', link: '#' },
-      { id: 'r4', title: 'Photosynthesis Lab Video', subject: 'Biology', category: 'Videos', grade: 'Form 1', description: 'Guided demonstration of testing a leaf for starch and investigating factors affecting photosynthesis.', link: '#' },
-      { id: 'r5', title: 'Crop Rotation Chart & Planner', subject: 'Agriculture', category: 'Revision Guides', grade: 'Form 3', description: 'Four-year crop rotation chart illustrating legume-cereal-root sequences for soil fertility.', link: '#' },
-      { id: 'r6', title: 'Acids, Bases & Salts Summary', subject: 'Chemistry', category: 'Notes', grade: 'Form 2', description: 'Indicators, pH scale, neutralization equations, and salt preparation methods.', link: '#' },
-      { id: 'r7', title: 'Linear Motion & Graphs Past Paper', subject: 'Physics', category: 'Past Papers', grade: 'Form 3', description: 'Practice questions with worked solutions on velocity-time graphs and equations of motion.', link: '#' },
-      { id: 'r8', title: 'KCSE Biology 2024 Mock Paper', subject: 'Biology', category: 'Past Papers', grade: 'Form 4', description: 'Full mock examination paper with marking scheme pointers for self-assessment.', link: '#' }
-    ];
-
-    const DEFAULT_ASSIGNMENTS = [
-      { id: 'a1', title: 'Cell Division Diagram & Comparison Table', subject: 'Biology', dueDate: 'Dec 28, 2026', priority: 'High', status: 'Pending' },
-      { id: 'a2', title: 'Soil Erosion Survey Report', subject: 'Agriculture', dueDate: 'Dec 30, 2026', priority: 'High', status: 'Pending' },
-      { id: 'a3', title: 'Balancing Chemical Equations Set B', subject: 'Chemistry', dueDate: 'Jan 03, 2027', priority: 'Medium', status: 'Pending' },
-      { id: 'a4', title: 'Velocity-Time Graph Worksheet', subject: 'Physics', dueDate: 'Jan 05, 2027', priority: 'Low', status: 'Done' }
-    ];
-
-    const DEFAULT_ANNOUNCEMENTS = [
-      { id: 'n1', title: 'Upcoming Biology Practical Session', tag: 'Practical Session', date: 'Dec 23, 2026', body: 'All Form 3 students should report to Lab 1 at 10:00 AM on Thursday with lab coats and drawing pencils for the mitosis slide observation.' },
-      { id: 'n2', title: 'Holiday Revision Tips', tag: 'Revision Tip', date: 'Dec 21, 2026', body: 'Spend 45 minutes daily revising one past paper section, then check your answers using the marking scheme notes in the Resource Hub.' },
-      { id: 'n3', title: 'Assignment Deadline Reminder', tag: 'Important', date: 'Dec 19, 2026', body: 'Please ensure the Cell Division diagram and Soil Erosion report are completed before the end-of-month check.' },
-      { id: 'n4', title: 'Term 1 Mock Exams Preview', tag: 'Exam Notice', date: 'Dec 15, 2026', body: 'Mocks will cover Biology, Agriculture, Chemistry, and Physics topics reviewed this term. Start practicing with the built-in quizzes!' }
-    ];
-
-    const DEFAULT_QUESTIONS = [
-      { id: 'q1', name: 'Mercy Njeri', subject: 'Biology', question: 'What is the main difference between mitosis and meiosis in terms of daughter cells?', date: 'Dec 22, 2026', answered: true, reply: 'Mitosis produces 2 genetically identical diploid cells, while meiosis produces 4 genetically varied haploid gametes.' },
-      { id: 'q2', name: 'Brian Ochieng', subject: 'Agriculture', question: 'Why are legumes always included in a crop rotation program?', date: 'Dec 23, 2026', answered: false, reply: '' }
-    ];
-
-    const QUIZZES = {
-      Biology: [
-        { q: 'Which organelle is responsible for producing ATP energy in a cell?', options: ['Ribosome', 'Mitochondrion', 'Golgi apparatus', 'Vacuole'], answer: 1, exp: 'Mitochondria are the site of aerobic respiration, generating ATP for cell activities.' },
-        { q: 'During which process does crossing over occur?', options: ['Mitosis', 'Meiosis I', 'Binary fission', 'Osmosis'], answer: 1, exp: 'Crossing over occurs during Prophase I of Meiosis I, promoting genetic variation.' },
-        { q: 'What reagent is commonly used to test for starch in a leaf?', options: ['Benedict’s solution', 'Iodine solution', 'Biuret reagent', 'Ethanol'], answer: 1, exp: 'Iodine solution turns blue-black in the presence of starch.' },
-        { q: 'Which plant tissue transports water and mineral salts?', options: ['Phloem', 'Xylem', 'Epidermis', 'Parenchyma'], answer: 1, exp: 'Xylem vessels transport water and dissolved minerals upward from roots to leaves.' }
-      ],
-      Agriculture: [
-        { q: 'Which practice involves growing crops along the contours of a slope?', options: ['Monocropping', 'Contour ploughing', 'Overgrazing', 'Leaching'], answer: 1, exp: 'Contour ploughing slows surface runoff and reduces soil erosion on slopes.' },
-        { q: 'Which crop is a legume used to fix nitrogen in the soil?', options: ['Maize', 'Beans', 'Wheat', 'Cassava'], answer: 1, exp: 'Legumes such as beans host Rhizobium bacteria in root nodules that fix atmospheric nitrogen.' },
-        { q: 'Which soil component improves water retention and crumb structure?', options: ['Humus', 'Gravel', 'Coarse sand', 'Plastic waste'], answer: 0, exp: 'Humus (organic matter) binds soil particles and retains moisture and nutrients.' },
-        { q: 'What is the main benefit of mulching around crops?', options: ['Increases weeds', 'Conserves soil moisture', 'Promotes runoff', 'Hardens soil'], answer: 1, exp: 'Mulching reduces evaporation, suppresses weeds, and protects soil from erosion.' }
-      ],
-      'Chemistry & Physics': [
-        { q: 'What is the pH of a neutral aqueous solution at 25°C?', options: ['0', '5', '7', '14'], answer: 2, exp: 'A neutral solution like pure water has a pH of 7.' },
-        { q: 'What does the gradient of a velocity-time graph represent?', options: ['Distance', 'Speed', 'Acceleration', 'Mass'], answer: 2, exp: 'Acceleration is the rate of change of velocity, equal to the slope of a v-t graph.' },
-        { q: 'Which gas is produced when an acid reacts with a reactive metal?', options: ['Oxygen', 'Hydrogen', 'Nitrogen', 'Carbon dioxide'], answer: 1, exp: 'Acids react with reactive metals to form a salt and hydrogen gas.' },
-        { q: 'What is the SI unit of force?', options: ['Joule', 'Watt', 'Newton', 'Pascal'], answer: 2, exp: 'Force is measured in Newtons (N).' }
-      ]
-    };
-
-    const TIMETABLE = [
-      { time: '8:00 – 9:00', Mon: ['Biology', 'Lab 1'], Tue: ['Chemistry', 'Room 104'], Wed: ['Agriculture', 'Field'], Thu: ['Physics', 'Lab 2'], Fri: ['Biology', 'Room 201'] },
-      { time: '9:00 – 10:00', Mon: ['Agriculture', 'Room 102'], Tue: ['Biology', 'Lab 1'], Wed: ['Chemistry', 'Lab 3'], Thu: ['General Science', 'Hall'], Fri: ['Physics', 'Room 202'] },
-      { time: '10:30 – 11:30', Mon: ['Chemistry', 'Lab 3'], Tue: ['Physics', 'Room 202'], Wed: ['Biology', 'Room 201'], Thu: ['Agriculture', 'Room 102'], Fri: ['Revision', 'Library'] },
-      { time: '2:00 – 3:00', Mon: ['Physics', 'Lab 2'], Tue: ['Agriculture', 'Field'], Wed: ['General Science', 'Room 104'], Thu: ['Chemistry', 'Lab 3'], Fri: ['Quiz Clinic', 'Room 204'] }
-    ];
-
-    // ==================== STORAGE HELPERS ====================
-    const KEYS = {
-      res: 'st_v2_resources',
-      asg: 'st_v2_assignments',
-      ann: 'st_v2_announcements',
-      qa: 'st_v2_questions'
-    };
-
-    const load = (k, fallback) => {
-      try { const raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : fallback; }
-      catch { return fallback; }
-    };
-    const save = (k, v) => {
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
-    };
-
-    let resources = load(KEYS.res, DEFAULT_RESOURCES);
-    let assignments = load(KEYS.asg, DEFAULT_ASSIGNMENTS);
-    let announcements = load(KEYS.ann, DEFAULT_ANNOUNCEMENTS);
-    let questions = load(KEYS.qa, DEFAULT_QUESTIONS);
-
-    let resCategory = 'All';
-    let resSubject = 'All';
-    let resSearch = '';
-    let activeQuizTopic = 'Biology';
-    let quizIndex = 0;
-    let quizScore = 0;
-    let quizAnswered = false;
-    let activeTimetableSubject = 'All';
-
-    // ==================== UTILITIES ====================
-    function esc(s) {
-      const d = document.createElement('div');
-      d.textContent = s;
-      return d.innerHTML;
-    }
-
-    function todayLabel() {
-      return new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      document.getElementById('toast-message').textContent = msg;
-      t.classList.remove('hidden');
-      requestAnimationFrame(() => t.classList.remove('translate-y-2', 'opacity-0'));
-      clearTimeout(window._tTimer);
-      window._tTimer = setTimeout(() => {
-        t.classList.add('translate-y-2', 'opacity-0');
-        setTimeout(() => t.classList.add('hidden'), 300);
-      }, 2800);
-    }
-
-    function openModal(id) {
-      const m = document.getElementById(id);
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const m = document.getElementById(id);
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function updateStats() {
-      document.getElementById('statResources').textContent = resources.length;
-      document.getElementById('statAssignments').textContent = assignments.filter(a => a.status !== 'Done').length;
-      document.getElementById('statQuizzes').textContent = Object.keys(QUIZZES).length;
-      document.getElementById('statAnnouncements').textContent = announcements.length;
-    }
-
-    // ==================== RENDER: RESOURCES ====================
-    function renderResources() {
-      const grid = document.getElementById('resourcesGrid');
-      const empty = document.getElementById('resourcesEmpty');
-      const q = resSearch.toLowerCase();
-
-      const list = resources.filter(r =>
-        (resCategory === 'All' || r.category === resCategory) &&
-        (resSubject === 'All' || r.subject === resSubject) &&
-        (!q || r.title.toLowerCase().includes(q) || r.description.toLowerCase().includes(q) || r.subject.toLowerCase().includes(q))
-      );
-
-      if (!list.length) {
-        grid.innerHTML = '';
-        empty.classList.remove('hidden');
-      } else {
-        empty.classList.add('hidden');
-        grid.innerHTML = list.map(r => {
-          const linkProps = r.link && r.link !== '#'
-            ? `href="${esc(r.link)}" target="_blank" rel="noopener noreferrer"`
-            : `href="#resources" onclick="event.preventDefault(); showToast('Opening: ${esc(r.title)}')"`;
-          return `
-            <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-crimson-300 hover:shadow-md transition-all group">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="rounded-full bg-crimson-50 px-2.5 py-1 text-[11px] font-semibold text-crimson-700 border border-crimson-100">${esc(r.category)}</span>
-                    <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">${esc(r.grade || 'All')}</span>
-                  </div>
-                  <button onclick="deleteResource('${esc(r.id)}')" title="Delete" class="rounded-lg p-1.5 text-slate-400 hover:bg-crimson-50 hover:text-crimson-600 transition-colors">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                  </button>
-                </div>
-                <h3 class="mt-3 text-lg font-bold text-slate-900 group-hover:text-crimson-700 transition-colors">${esc(r.title)}</h3>
-                <p class="mt-2 text-sm text-slate-600 line-clamp-2 leading-relaxed">${esc(r.description)}</p>
-              </div>
-              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-slate-700">${esc(r.subject)}</span>
-                <a ${linkProps} class="inline-flex items-center gap-1 rounded-lg bg-crimson-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-crimson-700 transition-colors">
-                  Open →
-                </a>
-              </div>
-            </article>
-          `;
-        }).join('');
-      }
-      updateStats();
-    }
-
-    function deleteResource(id) {
-      resources = resources.filter(r => r.id !== id);
-      save(KEYS.res, resources);
-      renderResources();
-      showToast('Resource deleted.');
-    }
-
-    // ==================== RENDER: QUIZZES ====================
-    function renderQuizTabs() {
-      const container = document.getElementById('quizTopicTabs');
-      container.innerHTML = Object.keys(QUIZZES).map(topic => {
-        const active = topic === activeQuizTopic;
-        return `<button onclick="selectQuizTopic('${topic}')" class="rounded-xl px-4 py-2 text-sm font-semibold transition-all ${active ? 'bg-crimson-600 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-700 hover:border-crimson-300 hover:text-crimson-700'}">${topic}</button>`;
-      }).join('');
-    }
-
-    function selectQuizTopic(topic) {
-      activeQuizTopic = topic;
-      restartQuiz();
-    }
-
-    function restartQuiz() {
-      quizIndex = 0;
-      quizScore = 0;
-      quizAnswered = false;
-      document.getElementById('quizBody').classList.remove('hidden');
-      document.getElementById('quizResult').classList.add('hidden');
-      renderQuizTabs();
-      renderQuizQuestion();
-    }
-
-    function renderQuizQuestion() {
-      const list = QUIZZES[activeQuizTopic];
-      const item = list[quizIndex];
-      const pct = ((quizIndex + 1) / list.length) * 100;
-
-      document.getElementById('quizProgressLabel').textContent = `${activeQuizTopic} · Question ${quizIndex + 1} of ${list.length}`;
-      document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore}`;
-      document.getElementById('quizProgressBar').style.width = `${pct}%`;
-
-      document.getElementById('quizBody').innerHTML = `
-        <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">${esc(item.q)}</h3>
-        <div class="mt-5 grid gap-3">
-          ${item.options.map((opt, idx) => `
-            <button onclick="answerQuiz(${idx})" id="quiz-opt-${idx}" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-medium text-slate-800 hover:border-crimson-400 hover:bg-crimson-50/40 transition-all">
-              <span class="mr-2 font-bold text-crimson-600">${String.fromCharCode(65 + idx)}.</span> ${esc(opt)}
-            </button>
-          `).join('')}
-        </div>
-        <div id="quizFeedback" class="hidden mt-5 rounded-xl p-4 text-sm"></div>
-        <div class="mt-5 flex justify-end">
-          <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden rounded-xl bg-crimson-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-crimson-700 transition-colors">
-            ${quizIndex + 1 < list.length ? 'Next Question →' : 'See Final Score'}
+        <!-- Preset Example Buttons -->
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="text-xs font-semibold text-gray-600">Try example:</span>
+          <button type="button" data-a="1" data-b="-5" data-c="6" class="preset-btn text-xs font-medium bg-white border border-crimson-200 text-crimson-800 px-2.5 py-1 rounded-lg hover:bg-crimson-100 transition-colors">
+            Two real roots
+          </button>
+          <button type="button" data-a="1" data-b="-4" data-c="4" class="preset-btn text-xs font-medium bg-white border border-crimson-200 text-crimson-800 px-2.5 py-1 rounded-lg hover:bg-crimson-100 transition-colors">
+            One repeated root
+          </button>
+          <button type="button" data-a="1" data-b="2" data-c="5" class="preset-btn text-xs font-medium bg-white border border-crimson-200 text-crimson-800 px-2.5 py-1 rounded-lg hover:bg-crimson-100 transition-colors">
+            Complex roots
           </button>
         </div>
-      `;
-    }
 
-    function answerQuiz(idx) {
-      if (quizAnswered) return;
-      quizAnswered = true;
-      const item = QUIZZES[activeQuizTopic][quizIndex];
-      const correct = idx === item.answer;
-      if (correct) quizScore++;
+        <!-- Solve Button -->
+        <button id="solveBtn" type="button"
+          class="w-full py-3 bg-crimson-700 hover:bg-crimson-800 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-sm transition-all">
+          Solve Equation
+        </button>
 
-      item.options.forEach((_, i) => {
-        const btn = document.getElementById(`quiz-opt-${i}`);
-        btn.disabled = true;
-        if (i === item.answer) {
-          btn.className = 'w-full rounded-xl border-2 border-emerald-500 bg-emerald-50 px-4 py-3 text-left text-sm font-semibold text-emerald-900';
-        } else if (i === idx && !correct) {
-          btn.className = 'w-full rounded-xl border-2 border-crimson-500 bg-crimson-50 px-4 py-3 text-left text-sm font-semibold text-crimson-900';
+        <!-- Error Message Box (hidden by default) -->
+        <div id="solverError" class="hidden mt-4 p-3.5 bg-red-100 border border-red-300 text-red-900 rounded-xl text-sm font-medium" role="alert"></div>
+
+        <!-- Solver Result Output -->
+        <div id="solverOutput" class="mt-4 bg-white border border-crimson-200 rounded-xl p-4 space-y-3">
+          <!-- Populated dynamically by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Tab Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-crimson-200 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]" aria-label="Mobile navigation">
+    <div class="grid grid-cols-4">
+      <button data-tab="assignments" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 px-1 text-crimson-700 transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        <span class="text-[11px] font-semibold">Tasks</span>
+      </button>
+
+      <button data-tab="notices" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 px-1 text-gray-500 transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        </svg>
+        <span class="text-[11px] font-semibold">Notices</span>
+      </button>
+
+      <button data-tab="quizzes" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 px-1 text-gray-500 transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[11px] font-semibold">Quiz</span>
+      </button>
+
+      <button data-tab="solver" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 px-1 text-gray-500 transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <span class="text-[11px] font-semibold">Solver</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // ---------- 1. DATA ----------
+    const assignmentsData = [
+      {
+        id: 1,
+        title: 'Cell Division & Mitosis Lab Report',
+        subject: 'Biology',
+        dueDate: 'Dec 28, 2026',
+        priority: 'High',
+        completed: false
+      },
+      {
+        id: 2,
+        title: 'Crop Rotation & Soil Nitrogen Essay',
+        subject: 'Agriculture',
+        dueDate: 'Dec 30, 2026',
+        priority: 'High',
+        completed: false
+      },
+      {
+        id: 3,
+        title: 'Acids, Bases & Salts Worksheet',
+        subject: 'Chemistry',
+        dueDate: 'Jan 03, 2027',
+        priority: 'Medium',
+        completed: false
+      },
+      {
+        id: 4,
+        title: 'Linear Motion Practice Problems',
+        subject: 'Physics',
+        dueDate: 'Jan 05, 2027',
+        priority: 'Low',
+        completed: false
+      }
+    ];
+
+    const noticesData = [
+      {
+        title: 'Practical Session',
+        date: 'Dec 23, 2026',
+        body: 'All Biology students should bring their lab coats and drawing books for the starch test practical session.'
+      },
+      {
+        title: 'Study Tip',
+        date: 'Dec 21, 2026',
+        body: 'Spend 45 minutes daily revising one core topic and finish with 3 quick practice questions to lock in memory.'
+      },
+      {
+        title: 'Important Notice',
+        date: 'Dec 19, 2026',
+        body: 'Please ensure that all pending holiday assignments are checked off and ready before the new term opens.'
+      },
+      {
+        title: 'Mock Exam Notice',
+        date: 'Dec 15, 2026',
+        body: 'Mocks will cover Term 1 through Term 3 core topics in Biology, Agriculture, Chemistry, Physics, and Mathematics.'
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        subject: 'Biology',
+        question: 'What is the main difference between mitosis and meiosis?',
+        options: [
+          'Mitosis produces two identical cells; meiosis produces four genetically different gametes',
+          'Mitosis occurs only in plants; meiosis occurs only in animals',
+          'Mitosis reduces chromosome number by half; meiosis keeps it the same',
+          'Mitosis produces four cells; meiosis produces two identical cells'
+        ],
+        answer: 0
+      },
+      {
+        subject: 'Agriculture',
+        question: 'Why are legumes always included in a crop rotation cycle?',
+        options: [
+          'They prevent all insect pests automatically',
+          'They fix atmospheric nitrogen into the soil through root nodules',
+          'They require no water to grow',
+          'They stop soil erosion completely without cover crops'
+        ],
+        answer: 1
+      },
+      {
+        subject: 'Biology',
+        question: 'Which cell organelle is responsible for releasing energy in a cell?',
+        options: ['Ribosome', 'Mitochondrion', 'Golgi apparatus', 'Nucleolus'],
+        answer: 1
+      },
+      {
+        subject: 'Biology',
+        question: 'Which reagent is used to test for the presence of starch in a green leaf?',
+        options: ['Benedict’s solution', 'Iodine solution', 'Biuret reagent', 'Ethanol emulsion'],
+        answer: 1
+      }
+    ];
+
+    // ---------- 2. STATE ----------
+    let currentFilter = 'All';
+    let quizIndex = 0;
+    let quizScore = 0;
+    let questionAnswered = false;
+
+    // ---------- 3. TAB NAVIGATION ----------
+    const tabSections = {
+      assignments: document.getElementById('tab-assignments'),
+      notices: document.getElementById('tab-notices'),
+      quizzes: document.getElementById('tab-quizzes'),
+      solver: document.getElementById('tab-solver')
+    };
+
+    function switchTab(tabName) {
+      // Show active section, hide others
+      Object.entries(tabSections).forEach(([key, section]) => {
+        if (key === tabName) {
+          section.classList.remove('hidden');
         } else {
-          btn.className = 'w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left text-sm text-slate-400';
+          section.classList.add('hidden');
         }
       });
 
-      const fb = document.getElementById('quizFeedback');
-      fb.className = `mt-5 rounded-xl p-4 text-sm border ${correct ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-crimson-50 border-crimson-200 text-crimson-900'}`;
-      fb.innerHTML = `<strong>${correct ? 'Correct!' : 'Not quite.'}</strong> ${esc(item.exp)}`;
-      fb.classList.remove('hidden');
-
-      document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore}`;
-      document.getElementById('quizNextBtn').classList.remove('hidden');
-    }
-
-    function nextQuizQuestion() {
-      const list = QUIZZES[activeQuizTopic];
-      if (quizIndex + 1 < list.length) {
-        quizIndex++;
-        quizAnswered = false;
-        renderQuizQuestion();
-      } else {
-        document.getElementById('quizBody').classList.add('hidden');
-        const res = document.getElementById('quizResult');
-        res.classList.remove('hidden');
-        document.getElementById('quizFinalScoreCircle').textContent = `${quizScore}/${list.length}`;
-        const passed = quizScore >= Math.ceil(list.length * 0.75);
-        document.getElementById('quizResultTitle').textContent = passed ? 'Excellent Work!' : 'Good Practice!';
-        document.getElementById('quizResultText').textContent = passed
-          ? `You scored ${quizScore} out of ${list.length} on ${activeQuizTopic}. Keep up the momentum!`
-          : `You scored ${quizScore} out of ${list.length} on ${activeQuizTopic}. Review the notes above and retake the quiz to boost your score.`;
-      }
-    }
-
-    // ==================== RENDER: ASSIGNMENTS ====================
-    function renderAssignments() {
-      const tbody = document.getElementById('assignmentsTableBody');
-      tbody.innerHTML = assignments.map(a => {
-        const pStyle = a.priority === 'High'
-          ? 'bg-crimson-50 text-crimson-700 border-crimson-200'
-          : a.priority === 'Medium'
-            ? 'bg-amber-50 text-amber-700 border-amber-200'
-            : 'bg-slate-100 text-slate-700 border-slate-200';
-        const sStyle = a.status === 'Done'
-          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-          : 'bg-amber-50 text-amber-700 border-amber-200';
-        return `
-          <tr class="hover:bg-slate-50/80 transition-colors">
-            <td class="px-6 py-4 font-semibold text-slate-900">${esc(a.title)}</td>
-            <td class="px-6 py-4 text-slate-600">${esc(a.subject)}</td>
-            <td class="px-6 py-4 font-medium text-slate-700">${esc(a.dueDate)}</td>
-            <td class="px-6 py-4"><span class="rounded-full border px-2.5 py-0.5 text-xs font-semibold ${pStyle}">${esc(a.priority)}</span></td>
-            <td class="px-6 py-4"><span class="rounded-full border px-2.5 py-0.5 text-xs font-semibold ${sStyle}">${esc(a.status)}</span></td>
-            <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-              <button onclick="toggleAssignment('${esc(a.id)}')" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-crimson-300 hover:text-crimson-700 transition-colors">
-                ${a.status === 'Done' ? 'Mark Pending' : 'Mark Done'}
-              </button>
-              <button onclick="deleteAssignment('${esc(a.id)}')" class="rounded-lg p-1.5 text-slate-400 hover:bg-crimson-50 hover:text-crimson-600 transition-colors" title="Delete">✕</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-      updateStats();
-    }
-
-    function toggleAssignment(id) {
-      assignments = assignments.map(a => a.id === id ? { ...a, status: a.status === 'Done' ? 'Pending' : 'Done' } : a);
-      save(KEYS.asg, assignments);
-      renderAssignments();
-      showToast('Assignment status updated.');
-    }
-
-    function deleteAssignment(id) {
-      assignments = assignments.filter(a => a.id !== id);
-      save(KEYS.asg, assignments);
-      renderAssignments();
-      showToast('Assignment deleted.');
-    }
-
-    // ==================== RENDER: TIMETABLE ====================
-    function renderTimetable() {
-      const subjects = ['All', 'Biology', 'Agriculture', 'Chemistry', 'Physics', 'General Science'];
-      document.getElementById('timetableFilters').innerHTML = subjects.map(s => {
-        const active = s === activeTimetableSubject;
-        return `<button onclick="setTimetableFilter('${s}')" class="rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${active ? 'bg-crimson-600 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-700 hover:border-crimson-300 hover:text-crimson-700'}">${s}</button>`;
-      }).join('');
-
-      document.getElementById('timetableBody').innerHTML = TIMETABLE.map(row => `
-        <tr>
-          <td class="px-4 py-4 font-bold text-slate-900 bg-slate-50 border-r border-slate-200 whitespace-nowrap">${row.time}</td>
-          ${['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map(day => {
-            const [subj, room] = row[day];
-            const isMatch = activeTimetableSubject === 'All' || subj === activeTimetableSubject;
-            const highlight = activeTimetableSubject !== 'All' && subj === activeTimetableSubject;
-            return `
-              <td class="px-4 py-4 border-r last:border-r-0 border-slate-200 transition-colors ${highlight ? 'bg-crimson-50 ring-2 ring-inset ring-crimson-500' : isMatch ? 'bg-white' : 'bg-slate-50/50 opacity-40'}">
-                <div class="font-bold text-slate-900">${subj}</div>
-                <div class="text-xs text-slate-500 mt-0.5">${room}</div>
-              </td>
-            `;
-          }).join('')}
-        </tr>
-      `).join('');
-    }
-
-    function setTimetableFilter(subj) {
-      activeTimetableSubject = subj;
-      renderTimetable();
-    }
-
-    // ==================== RENDER: ANNOUNCEMENTS ====================
-    function renderAnnouncements() {
-      document.getElementById('announcementsList').innerHTML = announcements.map(a => {
-        const urgent = a.tag === 'Important' || a.tag === 'Exam Notice';
-        return `
-          <article class="rounded-2xl border border-slate-200 border-l-4 border-l-crimson-600 bg-white p-6 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full px-3 py-1 text-xs font-semibold ${urgent ? 'bg-crimson-600 text-white' : 'bg-crimson-50 text-crimson-700 border border-crimson-200'}">${esc(a.tag)}</span>
-                <div class="flex items-center gap-2">
-                  <span class="text-xs text-slate-500 font-medium">${esc(a.date)}</span>
-                  <button onclick="deleteAnnouncement('${esc(a.id)}')" class="rounded-lg p-1 text-slate-400 hover:bg-crimson-50 hover:text-crimson-600" title="Delete">✕</button>
-                </div>
-              </div>
-              <h3 class="mt-3 text-lg font-bold text-slate-900">${esc(a.title)}</h3>
-              <p class="mt-2 text-sm text-slate-600 leading-relaxed">${esc(a.body)}</p>
-            </div>
-          </article>
-        `;
-      }).join('');
-      updateStats();
-    }
-
-    function deleteAnnouncement(id) {
-      announcements = announcements.filter(a => a.id !== id);
-      save(KEYS.ann, announcements);
-      renderAnnouncements();
-      showToast('Announcement removed.');
-    }
-
-    // ==================== RENDER: ASK TUTOR Q&A ====================
-    function renderQA() {
-      document.getElementById('qaCountBadge').textContent = `${questions.length} Question${questions.length === 1 ? '' : 's'}`;
-      document.getElementById('qaFeed').innerHTML = questions.map(item => `
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-sm text-slate-900">${esc(item.name)}</span>
-              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">${esc(item.subject)}</span>
-            </div>
-            <span class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${item.answered ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">
-              ${item.answered ? 'Answered' : 'Awaiting Reply'}
-            </span>
-          </div>
-          <p class="mt-2.5 text-sm text-slate-700 leading-relaxed">${esc(item.question)}</p>
-          ${item.reply ? `
-            <div class="mt-3 rounded-xl bg-crimson-50/70 border border-crimson-100 p-3 text-sm text-slate-800">
-              <span class="font-bold text-crimson-700 text-xs uppercase tracking-wider block mb-0.5">Tutor Reply</span>
-              ${esc(item.reply)}
-            </div>
-          ` : ''}
-          <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
-            <span class="text-xs text-slate-400">${esc(item.date)}</span>
-            <div class="flex flex-wrap items-center gap-2">
-              <input id="reply-input-${esc(item.id)}" type="text" placeholder="Write a quick reply..." class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs focus:border-crimson-500 focus:outline-none w-48" />
-              <button onclick="postReply('${esc(item.id)}')" class="rounded-lg bg-crimson-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-crimson-700">Reply</button>
-              <button onclick="toggleAnswered('${esc(item.id)}')" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-crimson-300 hover:text-crimson-700">
-                ${item.answered ? 'Reopen' : 'Mark Answered'}
-              </button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function postReply(id) {
-      const input = document.getElementById(`reply-input-${id}`);
-      const val = input.value.trim();
-      if (!val) return;
-      questions = questions.map(q => q.id === id ? { ...q, reply: val, answered: true } : q);
-      save(KEYS.qa, questions);
-      renderQA();
-      showToast('Tutor reply posted!');
-    }
-
-    function toggleAnswered(id) {
-      questions = questions.map(q => q.id === id ? { ...q, answered: !q.answered } : q);
-      save(KEYS.qa, questions);
-      renderQA();
-      showToast('Question status updated.');
-    }
-
-    // ==================== RESET DEMO DATA ====================
-    function resetDemoData() {
-      resources = [...DEFAULT_RESOURCES];
-      assignments = [...DEFAULT_ASSIGNMENTS];
-      announcements = [...DEFAULT_ANNOUNCEMENTS];
-      questions = [...DEFAULT_QUESTIONS];
-      save(KEYS.res, resources);
-      save(KEYS.asg, assignments);
-      save(KEYS.ann, announcements);
-      save(KEYS.qa, questions);
-      renderResources();
-      renderAssignments();
-      renderAnnouncements();
-      renderQA();
-      closeModal('resetModal');
-      showToast('All demo data has been restored!');
-    }
-
-    // ==================== EVENT LISTENERS ====================
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    function toggleMobileMenu(force) {
-      const open = typeof force === 'boolean' ? force : mobileMenu.classList.contains('hidden');
-      mobileMenu.classList.toggle('hidden', !open);
-      document.getElementById('menuIconOpen').classList.toggle('hidden', open);
-      document.getElementById('menuIconClose').classList.toggle('hidden', !open);
-    }
-    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
-    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => toggleMobileMenu(false)));
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        resCategory = btn.dataset.category;
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-crimson-300 hover:text-crimson-700 transition-all';
-        });
-        btn.className = 'filter-btn rounded-xl bg-crimson-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all';
-        renderResources();
+      // Update Desktop nav styling
+      document.querySelectorAll('.nav-btn-desktop').forEach((btn) => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle('border-white', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+        btn.classList.toggle('text-crimson-100', !isActive);
       });
-    });
 
-    document.getElementById('subjectFilter').addEventListener('change', e => { resSubject = e.target.value; renderResources(); });
-    document.getElementById('searchResources').addEventListener('input', e => { resSearch = e.target.value; renderResources(); });
-
-    document.getElementById('resourceForm').addEventListener('submit', e => {
-      e.preventDefault();
-      resources.unshift({
-        id: 'r-' + Date.now(),
-        title: document.getElementById('resTitle').value.trim(),
-        subject: document.getElementById('resSubject').value,
-        category: document.getElementById('resCategory').value,
-        grade: document.getElementById('resGrade').value.trim(),
-        description: document.getElementById('resDesc').value.trim(),
-        link: document.getElementById('resLink').value.trim() || '#'
+      // Update Mobile nav styling
+      document.querySelectorAll('.nav-btn-mobile').forEach((btn) => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle('text-crimson-700', isActive);
+        btn.classList.toggle('text-gray-500', !isActive);
       });
-      save(KEYS.res, resources);
-      renderResources();
-      e.target.reset();
-      closeModal('resourceModal');
-      showToast('Resource published!');
+
+      // Scroll smoothly to top when switching tabs on mobile
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    document.getElementById('assignmentForm').addEventListener('submit', e => {
-      e.preventDefault();
-      assignments.unshift({
-        id: 'a-' + Date.now(),
-        title: document.getElementById('asgTitle').value.trim(),
-        subject: document.getElementById('asgSubject').value,
-        priority: document.getElementById('asgPriority').value,
-        dueDate: document.getElementById('asgDue').value.trim(),
-        status: 'Pending'
-      });
-      save(KEYS.asg, assignments);
-      renderAssignments();
-      e.target.reset();
-      closeModal('assignmentModal');
-      showToast('Assignment added!');
-    });
+    // ---------- 4. ASSIGNMENTS ----------
+    function getPriorityBadgeClass(priority) {
+      if (priority === 'High') return 'bg-red-100 text-red-800 border-red-200';
+      if (priority === 'Medium') return 'bg-amber-100 text-amber-800 border-amber-200';
+      return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+    }
 
-    document.getElementById('announcementForm').addEventListener('submit', e => {
-      e.preventDefault();
-      announcements.unshift({
-        id: 'n-' + Date.now(),
-        title: document.getElementById('annTitle').value.trim(),
-        tag: document.getElementById('annTag').value,
-        date: todayLabel(),
-        body: document.getElementById('annBody').value.trim()
-      });
-      save(KEYS.ann, announcements);
-      renderAnnouncements();
-      e.target.reset();
-      closeModal('announcementModal');
-      showToast('Announcement posted!');
-    });
+    function updateProgress() {
+      const done = assignmentsData.filter((a) => a.completed).length;
+      const total = assignmentsData.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
 
-    document.getElementById('questionForm').addEventListener('submit', e => {
-      e.preventDefault();
-      questions.unshift({
-        id: 'q-' + Date.now(),
-        name: document.getElementById('qName').value.trim(),
-        subject: document.getElementById('qSubject').value,
-        question: document.getElementById('qText').value.trim(),
-        date: todayLabel(),
-        answered: false,
-        reply: ''
-      });
-      save(KEYS.qa, questions);
-      renderQA();
-      e.target.reset();
-      showToast('Question submitted to your tutor!');
-    });
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${done} of ${total} completed`;
+      document.getElementById('headerProgress').textContent = `${done}/${total} Done`;
+    }
 
-    ['resourceModal', 'assignmentModal', 'announcementModal', 'resetModal'].forEach(id => {
-      document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
-    });
-
-    // ==================== INITIALIZE ====================
-    renderResources();
-    renderQuizTabs();
-    renderQuizQuestion();
-    renderAssignments();
-    renderTimetable();
-    renderAnnouncements();
-    renderQA();</script>
- <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/Smart_tutor/sw.js');
-    });
-  }
-</script>
-
-</body>
-</html>
+    func
