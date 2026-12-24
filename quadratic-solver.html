@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b91c1c" />
+  <title>Quadratic Solver | Smart Tutor</title>
+  <style>
+    :root { --red: #b91c1c; --bg: #ffffff; --card: #fef2f2; --text: #111827; --border: #fecaca; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+    header { background: var(--red); color: #fff; padding: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+    header a { color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem; background: rgba(255,255,255,0.2); padding: 0.35rem 0.65rem; border-radius: 6px; }
+    header h1 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    main { max-width: 560px; margin: 1.25rem auto; padding: 0 1rem; }
+    .subtitle { margin-top: 0; color: #4b5563; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    label { display: flex; flex-direction: column; font-size: 0.9rem; font-weight: 600; }
+    input { margin-top: 0.35rem; padding: 0.65rem; font-size: 1rem; border: 1px solid #d1d5db; border-radius: 8px; width: 100%; }
+    button { margin-top: 1rem; width: 100%; padding: 0.8rem; background: var(--red); color: #fff; border: 0; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .result { margin-top: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; white-space: pre-line; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/Smart_tutor/">← Back</a>
+    <h1>Quadratic Solver</h1>
+  </header>
+  <main>
+    <p class="subtitle">Solve equations in the form <strong>ax² + bx + c = 0</strong></p>
+    <div class="grid">
+      <label>a <input id="a" type="number" step="any" value="1" /></label>
+      <label>b <input id="b" type="number" step="any" value="-5" /></label>
+      <label>c <input id="c" type="number" step="any" value="6" /></label>
+    </div>
+    <button id="solveBtn" type="button">Solve Equation</button>
+    <div id="output" class="result">Enter values for a, b, and c, then tap Solve Equation.</div>
+  </main>
+  <script>
+    const fmt = (n) => Number(n.toFixed(4)).toString();
+    document.getElementById("solveBtn").addEventListener("click", () => {
+      const a = parseFloat(document.getElementById("a").value);
+      const b = parseFloat(document.getElementById("b").value);
+      const c = parseFloat(document.getElementById("c").value);
+      const out = document.getElementById("output");
+
+      if ([a, b, c].some(Number.isNaN)) {
+        out.textContent = "Please enter valid numbers for a, b, and c.";
+        return;
+      }
+      if (a === 0) {
+        out.textContent = "Not a quadratic equation (a cannot be 0).";
+        return;
+      }
+
+      const d = b * b - 4 * a * c;
+      const vx = -b / (2 * a);
+      const vy = a * vx * vx + b * vx + c;
+      const lines = [
+        `Equation: ${fmt(a)}x² + ${fmt(b)}x + ${fmt(c)} = 0`,
+        `Discriminant (b² - 4ac) = ${fmt(d)}`,
+        `Vertex: (${fmt(vx)}, ${fmt(vy)})`
+      ];
+
+      if (d > 0) {
+        const sqrtD = Math.sqrt(d);
+        const x1 = (-b + sqrtD) / (2 * a);
+        const x2 = (-b - sqrtD) / (2 * a);
+        lines.push(
+          `Nature: Two distinct real roots`,
+          `x₁ = ${fmt(x1)}`,
+          `x₂ = ${fmt(x2)}`
+        );
+      } else if (d === 0) {
+        lines.push(
+          `Nature: One repeated real root`,
+          `x = ${fmt(vx)}`
+        );
+      } else {
+        const real = -b / (2 * a);
+        const imag = Math.sqrt(-d) / (2 * a);
+        lines.push(
+          `Nature: Two complex roots`,
+          `x₁ = ${fmt(real)} + ${fmt(imag)}i`,
+          `x₂ = ${fmt(real)} - ${fmt(imag)}i`
+        );
+      }
+      out.textContent = lines.join("\n");
+    });
+  </script>
+</body>
+</html>
