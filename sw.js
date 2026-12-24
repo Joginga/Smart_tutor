@@ -1,10 +1,10 @@
-const CACHE_NAME = 'smart-tutor-v1';
+const CACHE_NAME = 'smart-tutor-v2';
 const ASSETS = [
   '/Smart_tutor/',
   '/Smart_tutor/index.html',
-  '/Smart_tutor/manifest.webmanifest'
+  '/Smart_tutor/manifest.webmanifest',
+  '/Smart_tutor/quadratic-solver.html'
 ];
-
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
